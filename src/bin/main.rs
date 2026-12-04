@@ -1,20 +1,35 @@
+// no standard library and no regular fn main() in bare-metal devices
 #![no_std]
 #![no_main]
 
+// import CpuClock, internal oscillators, dividers and clock signals
 use esp_hal::clock::CpuClock;
+
+// import the types for physical GPIO pin, voltage state (High(Low))
 use esp_hal::gpio::{Level, Output, OutputConfig};
+
+// import the main attribute macro when the device is power-on
 use esp_hal::main;
+
+// import types for measuring elapsed time, defining time 
 use esp_hal::time::{Duration, Instant};
+
+// import println macro
 use esp_println::println;
 
+// Defines the mandatory fallback function to prevent currupt data
 #[panic_handler]
 fn panic(_: &core::panic::PanicInfo) -> ! {
     loop {}
 }
 
+// We need it for ESP-IDF bootloader to load the firmware from flash
 esp_bootloader_esp_idf::esp_app_desc!();
 
+// Set the boot entry point for starting address
 #[main]
+
+// --- RUNS ONCE (Init, Config, One-time Functions) ---
 fn main() -> ! {
     let config = esp_hal::Config::default().with_cpu_clock(CpuClock::max());
     let peripherals = esp_hal::init(config);
@@ -29,6 +44,7 @@ fn main() -> ! {
 
     let mut step = 0;
 
+    // --- RUNS FOREVER (Continuous Behavior) ---
     loop {
         // Toggle the yellow D13 built-in LED
         led_builtin.toggle();
