@@ -16,12 +16,12 @@ This repository is specifically configured for the **Arduino Nano ESP32** (ESP32
 
 Because `esp-hal` uses raw ESP32-S3 `GPIO` numbers rather than Arduino's remapped `D` pin labels, the onboard LEDs map as follows:
 
-| LED | Arduino Label | ESP32-S3 Pin | Logic Type |
-| :--- | :--- | :--- | :--- |
-| **Built-in Yellow LED** | `D13` (`LED_BUILTIN`) | `GPIO48` | Active-High (`High` = ON) |
-| **RGB LED — Red** | `LEDR` | `GPIO46` | Active-Low (`Low` = ON) |
-| **RGB LED — Green** | `LEDG` | `GPIO0` | Active-Low (`Low` = ON) |
-| **RGB LED — Blue** | `LEDB` | `GPIO45` | Active-Low (`Low` = ON) |
+| LED                     | Arduino Label         | ESP32-S3 Pin | Logic Type                |
+|:----------------------- |:--------------------- |:------------ |:------------------------- |
+| **Built-in Yellow LED** | `D13` (`LED_BUILTIN`) | `GPIO48`     | Active-High (`High` = ON) |
+| **RGB LED — Red**       | `LEDR`                | `GPIO46`     | Active-Low (`Low` = ON)   |
+| **RGB LED — Green**     | `LEDG`                | `GPIO0`      | Active-Low (`Low` = ON)   |
+| **RGB LED — Blue**      | `LEDB`                | `GPIO45`     | Active-Low (`Low` = ON)   |
 
 ---
 
@@ -29,14 +29,17 @@ Because `esp-hal` uses raw ESP32-S3 `GPIO` numbers rather than Arduino's remappe
 
 1. **Espressif Rust Toolchain (`espup`):**
    Install the Xtensa Rust toolchain required for the ESP32-S3:
+   
    ```bash
    cargo install espup
    espup install
    ```
+   
    *(Make sure to source the generated export file—e.g., `~/export-esp.sh` on Linux/macOS or restart your terminal on Windows—so `xtensa-esp32s3-none-elf` is in your `PATH`.)*
 
 2. **`espflash`:**
    Install the flashing and serial monitor tool:
+   
    ```bash
    cargo install espflash
    ```
@@ -46,15 +49,17 @@ Because `esp-hal` uses raw ESP32-S3 `GPIO` numbers rather than Arduino's remappe
 ## 🚀 Building & Flashing
 
 1. **Clone the repository:**
+   
    ```bash
-   git clone https://github.com<your-username>/<your-repo-name>.git
-   cd <your-repo-name>
+   git clone https://github.com/gustaf71/blink-esp.git
+   cd <blink-esp>
    ```
 
 2. **Connect your Arduino Nano ESP32** via USB.
    *(Tip: If the board is currently running Arduino C++ firmware and doesn't enter bootloader mode automatically, briefly connect the **`B1`** pin to **`GND`** and press **`RST`** before flashing.)*
 
 3. **Compile, flash, and open the serial monitor:**
+   
    ```bash
    cargo run --release
    ```
