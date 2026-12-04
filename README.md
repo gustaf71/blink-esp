@@ -52,7 +52,7 @@ Because `esp-hal` uses raw ESP32-S3 `GPIO` numbers rather than Arduino's remappe
    
    ```bash
    git clone https://github.com/gustaf71/blink-esp.git
-   cd <blink-esp>
+   cd blink-esp
    ```
 
 2. **Connect your Arduino Nano ESP32** via USB.
